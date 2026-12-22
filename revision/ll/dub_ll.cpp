@@ -3,90 +3,71 @@ using namespace std;
 
 struct node{
     int data;
-    node*next;
-    node*prev;
+    node* next;
+    node* prev;
 
-    node(int data1,node* next1,node*prev1){
-        data=data1;
+    node(int data1, node* next1, node* prev1){
+        int data=data1;
         next=next1;
         prev=prev1;
     }
-    node(int data1){
+
+    node(int  data1){
         data=data1;
-        next=nullptr;
         prev=nullptr;
+        next=nullptr;
     }
 };
 
 node* arr2dll(vector<int>arr){
-    node *newnode=new node(arr[0]);
-    node* prev_node=newnode;
+    node *head= new node(arr[0]);
+    node *last=head;
     for(int i=1;i<arr.size();i++){
-        node* temp=new node(arr[i]);
-        prev_node->next=temp;
-        temp->next=nullptr;
-        temp->prev=prev_node;
-        prev_node=temp;
+        node* newnode=new node(arr[i]);
+        newnode->prev=last;
+        last->next=newnode;
+        last=newnode;
     }
-    return newnode;
+
+    return head;
 
 }
 
-void traverse(node*head){
-    node*temp=head;
-    node*tail=head;
-    while(temp){
-        cout<<temp->data;
-        tail=temp;
-        temp=temp->next;
-    }
-    cout<<endl;
-    while(tail){
-        cout<<tail->data;
-        tail=tail->prev;
-    }
-}
 
-void del_head(node* &head){
-    node*temp=head;
-    head=head->next;
-    head->prev=nullptr;
-    delete temp;
-}
-
-void del_tail(node*head){
-    node*temp=head;
-    while(temp->next->next){
-       
-        temp=temp->next;
-    }
-     node * delnode=temp->next;
-     temp->next=nullptr;
-     delete delnode;
-}
-
-node* reverse_dll(node*&head){
-    node* prev0=nullptr;
+node* rev(node* head){
     node* curr=head;
-
-    while(curr!=nullptr){
-        prev0=curr->prev;
+    node* last=nullptr;
+    while(curr){
+        last=curr->prev;
         curr->prev=curr->next;
-        curr->next=prev0;
+        curr->next=last;
         curr=curr->prev;
     }
-    return prev0->prev;
-
+    return last->prev;
 }
 
 int main(){
-    vector<int>arr={1,2,3,4,5};
-    node*head=arr2dll(arr);
+    vector<int>arr={1,2,3};
+    node* head=arr2dll(arr);
+    node* temp=head;
+    node* af=rev(head);
+    while (af)
+    {
+        cout<<af->data<<" ";
+        af=af->next;
+    }
+    // cout<<"opp\n";
+
+    // while(temp->next){
+    //     temp=temp->next;
+    // }
+    // while(temp->prev){
+    //     cout<<temp->data;
+    //     temp=temp->prev;
+    // }
+    // cout<<temp->data;
     
-//    insert_head(head,6);
-    // insert_tail(head,6);
-    reverse_dll(head);
-    traverse(head);
 
 }
+
 
